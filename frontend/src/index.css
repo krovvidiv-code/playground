@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-cream text-brand-dark font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .elegant-shadow {
+    box-shadow: 0 4px 20px rgba(101, 114, 32, 0.08);
+  }
+
+  .elegant-shadow-lg {
+    box-shadow: 0 10px 40px rgba(101, 114, 32, 0.12);
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-sm bg-opacity-95;
+  }
+}
+
+/* Custom scrollbar for leaderboard */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #657220;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #4a5217;
+}
+
+/* Touch-friendly answer buttons */
+.answer-button {
+  @apply min-h-[100px] transition-all duration-150;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.answer-button:active {
+  transform: scale(0.98);
+}
+
+/* Timer animation */
+@keyframes timer-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.timer-critical {
+  animation: timer-pulse 0.5s ease-in-out infinite;
+}
